@@ -20,6 +20,39 @@ function beep() {
   } catch {}
 }
 
+const HEART = [
+  ".XXX...XXX.",
+  "XXXXX.XXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  "XXXXXXXXXXX",
+  ".XXXXXXXXX.",
+  "..XXXXXXX..",
+  "...XXXXX...",
+  "....XXX....",
+  ".....X.....",
+]
+
+function HeartFill({ progress, liquid }: { progress: number; liquid: string }) {
+  const rows = HEART.length
+  const filled = Math.round((progress / 100) * rows)
+  const on = (x: number, y: number) => HEART[y]?.[x] === "X"
+  const cells: React.ReactNode[] = []
+  for (let y = -1; y <= rows; y++)
+    for (let x = -1; x <= 11; x++) {
+      if (on(x, y)) {
+        cells.push(<rect key={`${x},${y}`} x={x} y={y} width={1} height={1} fill={y >= rows - filled ? liquid : "#fff8f0"} />)
+      } else if (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1)) {
+        cells.push(<rect key={`${x},${y}`} x={x} y={y} width={1} height={1} fill="#3a2519" />)
+      }
+    }
+  return (
+    <svg viewBox="-1 -1 13 12" shapeRendering="crispEdges" className="w-full">
+      {cells}
+    </svg>
+  )
+}
+
 export function BrewTimer({
   teaName,
   seconds,
@@ -46,7 +79,7 @@ export function BrewTimer({
     beep()
     try {
       if ("Notification" in window && Notification.permission === "granted")
-        new Notification("Tea Party", { body: `Your ${teaName} is ready!` })
+        new Notification("tea party", { body: `Your ${teaName} is ready!` })
     } catch {}
   }, [teaName])
 
@@ -89,12 +122,9 @@ export function BrewTimer({
         {done ? "Your tea is ready!" : running ? "Your tea is in the making…" : "Ready when you are"}
       </p>
 
-      <div className="relative h-24 w-24 overflow-hidden border-4 border-[var(--brown)] bg-[var(--paper)]" aria-hidden>
-        <div
-          className="absolute bottom-0 w-full transition-[height] duration-500 ease-linear"
-          style={{ height: `${progress}%`, background: liquid }}
-        />
-        {running && <div className="steam-text absolute left-0 right-0 top-1 text-center text-xl">~ ~</div>}
+      <div className="relative w-28" aria-hidden>
+        <HeartFill progress={progress} liquid={liquid} />
+        {running && <div className="steam-text absolute left-0 right-0 -top-5 text-center text-xl">~ ~</div>}
       </div>
 
       <div className="font-pixel text-4xl" role="timer" aria-live="off">

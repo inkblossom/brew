@@ -45,11 +45,10 @@ export function TeaMenu({ teas }: { teas: Tea[] }) {
                 onMouseLeave={() => setHover(null)}
                 onFocus={() => setHover(t.id)}
                 onBlur={() => setHover(null)}
-                className="cup flex flex-col items-center"
+                className="cup"
               >
-                <PixelCup liquid={t.colors.liquid} accent={t.colors.accent} className="w-4/5" />
-                <span className="plank" />
-                <span className="label-plate font-pixel text-[10px] leading-4">{t.name}</span>
+                <PixelCup liquid={t.colors.liquid} accent={t.colors.accent} className="w-full" />
+                <span className="label-plate font-pixel text-sm">{t.name}</span>
               </Link>
               <button
                 onClick={() => toggle(t.id)}

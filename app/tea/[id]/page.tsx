@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { BrewTimer } from "@/components/brew-timer"
-import { FavoriteButton } from "@/components/favorite-button"
 import { PixelCup } from "@/components/pixel-cup"
 import { TEAS, getTea } from "@/lib/teas"
 
@@ -11,7 +10,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const tea = getTea((await params).id)
-  return { title: tea ? `${tea.name} · Tea Party` : "Tea Party" }
+  return { title: tea ? `${tea.name} · tea party` : "tea party" }
 }
 
 export default async function TeaPage({ params }: { params: Promise<{ id: string }> }) {
@@ -47,9 +46,6 @@ export default async function TeaPage({ params }: { params: Promise<{ id: string
             <div><dt className="inline font-bold">Description: </dt><dd className="inline">{tea.description}</dd></div>
             <div><dt className="inline font-bold">Flavor profile: </dt><dd className="inline">{tea.flavorProfile.join(", ")}</dd></div>
           </dl>
-          <div className="mt-4">
-            <FavoriteButton id={tea.id} />
-          </div>
         </div>
       </section>
 

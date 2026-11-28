@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { Press_Start_2P, VT323 } from 'next/font/google'
+import { Pixelify_Sans, VT323 } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import './tea.css'
 
-const pixel = Press_Start_2P({ weight: '400', subsets: ['latin'], variable: '--font-pixel' })
+const pixel = Pixelify_Sans({ subsets: ['latin'], variable: '--font-pixel' })
 const body = VT323({ weight: '400', subsets: ['latin'], variable: '--font-body' })
 
 export const metadata: Metadata = {

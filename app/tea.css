@@ -7,7 +7,9 @@
   --orange: #e8a56a;
 }
 body {
-  background: var(--cream);
+  background-color: var(--cream);
+  background-image: radial-gradient(#e6d3ad 2px, transparent 2px);
+  background-size: 24px 24px;
   color: var(--brown);
   font-family: var(--font-body), monospace;
   font-size: 1.35rem;
@@ -47,3 +49,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .steam rect, .steam-text, .cup { animation: none; transition: none; }
 }
+
+.plank {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin-top: -2px;
+  background: #b07a4f;
+  border: 3px solid var(--brown);
+  box-shadow: inset 0 4px 0 #c99365, 0 4px 0 #00000026;
+}
+.label-plate {
+  margin-top: 10px;
+  padding: 4px 8px;
+  background: var(--paper);
+  border: 3px solid var(--brown);
+  text-align: center;
+}
+.cup:hover .label-plate { background: var(--orange); }

@@ -8,7 +8,7 @@ const pixel = Pixelify_Sans({ subsets: ['latin'], variable: '--font-pixel' })
 const body = VT323({ weight: '400', subsets: ['latin'], variable: '--font-body' })
 
 export const metadata: Metadata = {
-  title: 'Tea Party · a tea encyclopedia',
+  title: 'tea party',
   description: 'Learn about tea, discover its origins, and brew the perfect cup.',
 }
 

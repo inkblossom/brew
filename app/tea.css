@@ -875,3 +875,111 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+.tea-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(34px, 6vw, 70px);
+  border: 1px solid #dfe2d4;
+  border-radius: 26px;
+  background: #e9ecdf;
+}
+
+.about-title {
+  max-width: 720px;
+  margin: 19px 0 15px;
+  color: #2e4034;
+  font-family: var(--font-display);
+  font-size: clamp(46px, 7vw, 72px);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1.02;
+}
+
+.about-title em { color: var(--terracotta); font-weight: 500; }
+
+.about-intro {
+  max-width: 570px;
+  margin: 0;
+  color: #687365;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-stamp {
+  position: absolute;
+  right: 8%;
+  bottom: 18%;
+  display: grid;
+  width: 105px;
+  height: 105px;
+  place-items: center;
+  border: 1px solid #d5c6ab;
+  border-radius: 50%;
+  background: #f6eee0;
+  color: #8d674f;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(8deg);
+}
+
+.about-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding: 30px 0 43px;
+}
+
+.about-note {
+  padding: 23px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.about-note-number {
+  color: var(--terracotta);
+  font-family: var(--font-pixel), monospace;
+  font-size: 9px;
+}
+
+.about-note h2 {
+  margin: 12px 0 7px;
+  color: #304135;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
+.about-note p {
+  margin: 0;
+  color: #807b6f;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.about-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 28px 0 38px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 680px) {
+  .about-hero { padding: 33px 24px 125px; }
+  .about-stamp { right: 24px; bottom: 18px; width: 82px; height: 82px; font-size: 11px; }
+  .about-notes { grid-template-columns: 1fr; padding-bottom: 30px; }
+  .about-bottom { align-items: start; flex-direction: column; }
+}

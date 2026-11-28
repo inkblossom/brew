@@ -6,7 +6,7 @@ import { PixelCup } from "@/components/pixel-cup"
 import { TEAS, getTea } from "@/lib/teas"
 
 export function generateStaticParams() {
-  return TEAS.map((t) => ({ id: t.id }))
+  return TEAS.map((tea) => ({ id: tea.id }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -17,59 +17,104 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function TeaPage({ params }: { params: Promise<{ id: string }> }) {
   const tea = getTea((await params).id)
   if (!tea) notFound()
-  const b = tea.brewing
+  const brew = tea.brewing
 
   const stats = [
-    [`${b.temperature}°C`, "Water temperature"],
-    [`${b.teaAmount} g`, "Tea"],
-    [`${b.waterAmount} mL`, "Water"],
-    [
-      b.steepingTime < 60 ? `${b.steepingTime} sec` : `${Math.round(b.steepingTime / 60)} min`,
-      tea.id === "matcha" ? "Whisking time" : "Steeping time",
-    ],
+    { value: `${brew.temperature}°C`, label: "Water temperature" },
+    { value: `${brew.teaAmount} g`, label: "Tea leaves" },
+    { value: `${brew.waterAmount} mL`, label: "Water" },
+    {
+      value: brew.steepingTime < 60 ? `${brew.steepingTime} sec` : `${Math.round(brew.steepingTime / 60)} min`,
+      label: tea.id === "matcha" ? "Whisking time" : "Steeping time",
+    },
   ]
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/" className="mb-6 inline-block underline">
-        ← Back to the tea menu
-      </Link>
+    <main className="site-shell tea-page">
+      <header className="site-nav">
+        <Link href="/" className="brand" aria-label="Tea Party home">
+          <span className="brand-seal" aria-hidden="true">✳</span>
+          <span>
+            <span className="brand-name">tea party</span>
+            <span className="brand-subtitle">a little tea journal</span>
+          </span>
+        </Link>
+        <nav className="nav-links" aria-label="Main navigation">
+          <Link href="/about">The tea guide</Link>
+          <Link href="/">All teas</Link>
+        </nav>
+      </header>
 
-      <section className="pixel-box mb-8 grid gap-6 p-6 sm:grid-cols-[160px_1fr]">
-        <PixelCup liquid={tea.colors.liquid} accent={tea.colors.accent} className="w-full" />
-        <div>
-          <h1 className="font-pixel mb-1 text-xl">{tea.name}</h1>
-          <p className="mb-4 text-sm uppercase tracking-widest opacity-70">{tea.scientificName}</p>
-          <dl className="space-y-2">
-            <div><dt className="inline font-bold">Scientific name: </dt><dd className="inline italic">{tea.scientificName}</dd></div>
-            <div><dt className="inline font-bold">Origin: </dt><dd className="inline">{tea.origin}</dd></div>
-            <div><dt className="inline font-bold">Type: </dt><dd className="inline">{tea.category}</dd></div>
-            <div><dt className="inline font-bold">Description: </dt><dd className="inline">{tea.description}</dd></div>
-            <div><dt className="inline font-bold">Flavor profile: </dt><dd className="inline">{tea.flavorProfile.join(", ")}</dd></div>
+      <Link href="/" className="breadcrumb">← <span>Back to the tea cabinet</span></Link>
+
+      <section className="tea-profile-card" aria-labelledby="tea-name">
+        <div className={`tea-profile-art profile-art-${tea.id}`}>
+          <PixelCup liquid={tea.colors.liquid} accent={tea.colors.accent} className="profile-cup" />
+        </div>
+        <div className="tea-profile-copy">
+          <span className="tea-category-label">{tea.category} · A closer look</span>
+          <h1 id="tea-name" className="tea-name">{tea.name}</h1>
+          <p className="tea-scientific">{tea.scientificName}</p>
+          <p className="tea-description">{tea.description}</p>
+
+          <dl className="tea-facts">
+            <div>
+              <dt>Scientific name</dt>
+              <dd><em>{tea.scientificName}</em></dd>
+            </div>
+            <div>
+              <dt>Origin</dt>
+              <dd>{tea.origin}</dd>
+            </div>
+            <div>
+              <dt>Tea family</dt>
+              <dd>{tea.category === "Herbal" ? "Herbal infusion" : "Camellia sinensis"}</dd>
+            </div>
+            <div>
+              <dt>Character</dt>
+              <dd>{tea.blurb}</dd>
+            </div>
           </dl>
-          <div className="mt-4">
+
+          <div className="flavor-row" aria-label="Flavor profile">
+            {tea.flavorProfile.map((flavor) => <span className="flavor-tag" key={flavor}>{flavor}</span>)}
+          </div>
+          <div className="profile-actions">
             <FavoriteButton id={tea.id} />
           </div>
         </div>
       </section>
 
-      <section className="mb-8">
-        <h2 className="font-pixel mb-4 text-base">Brewing instructions</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {stats.map(([v, l]) => (
-            <div key={l} className="pixel-box p-4 text-center">
-              <div className="font-pixel text-lg">{v}</div>
-              <div className="mt-1 text-base opacity-70">{l}</div>
+      <section className="brewing-section" aria-labelledby="brewing-title">
+        <div className="brewing-heading">
+          <div>
+            <p className="section-kicker">A small ritual</p>
+            <h2 id="brewing-title" className="section-title">How to brew it</h2>
+          </div>
+          <p>A lovely place to start. Adjust to taste.</p>
+        </div>
+        <div className="brew-stats">
+          {stats.map((stat) => (
+            <div key={stat.label} className="brew-stat">
+              <div className="brew-stat-value">{stat.value}</div>
+              <div className="brew-stat-label">{stat.label}</div>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-base opacity-70">
-          Illustrative starting recipe; recommended parameters vary by variety.
-          {b.infusions ? ` Typically ${b.infusions} infusions.` : ""}
+        <p className="brew-note">
+          Brewing suggestions vary by harvest and preparation.
+          {brew.infusions ? ` This tea may be infused ${brew.infusions} times.` : ""}
         </p>
       </section>
 
-      <BrewTimer teaName={tea.name} seconds={b.steepingTime} liquid={tea.colors.liquid} />
+      <section className="timer-section" aria-labelledby="timer-title">
+        <div className="timer-intro">
+          <span className="eyebrow">Take a breath</span>
+          <h2 id="timer-title">Let the leaves do their thing.</h2>
+          <p>Settle in while your tea steeps. We’ll let you know when your cup is ready.</p>
+        </div>
+        <BrewTimer teaName={tea.name} seconds={brew.steepingTime} liquid={tea.colors.liquid} />
+      </section>
     </main>
   )
 }

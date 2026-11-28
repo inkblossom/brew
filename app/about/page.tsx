@@ -1,100 +1,62 @@
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+
+const notes = [
+  { title: "Know your leaves", body: "Meet the tea plant, discover herbal infusions, and learn what makes each cup different." },
+  { title: "Follow the flavour", body: "Explore where a tea comes from and the aromas, textures, and tastes you might find in the cup." },
+  { title: "Brew with care", body: "Use a simple starting recipe for water temperature, leaf quantity, and steeping time." },
+]
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="container mx-auto px-4 py-16">
-        <div className="max-w-3xl mx-auto">
-          <Link href="/" className="text-blue-600 hover:text-blue-700 mb-8 inline-block">
-            ← Back to Home
-          </Link>
+    <main className="site-shell tea-page">
+      <header className="site-nav">
+        <Link href="/" className="brand" aria-label="Tea Party home">
+          <span className="brand-seal" aria-hidden="true">✳</span>
+          <span>
+            <span className="brand-name">tea party</span>
+            <span className="brand-subtitle">a little tea journal</span>
+          </span>
+        </Link>
+        <nav className="nav-links" aria-label="Main navigation">
+          <Link href="/">The tea cabinet</Link>
+        </nav>
+      </header>
 
-          <h1 className="text-4xl font-bold mb-6">About This Boilerplate</h1>
+      <Link href="/" className="breadcrumb">← <span>Back to the tea cabinet</span></Link>
 
-          <div className="bg-white rounded-lg shadow-md p-8 mb-8">
-            <h2 className="text-2xl font-bold mb-4">What's Included?</h2>
-            <ul className="space-y-3 text-gray-700">
-              <li className="flex items-start">
-                <span className="text-green-500 mr-2">✓</span>
-                <span>
-                  <strong>Next.js 16</strong> - The latest version with App Router
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-green-500 mr-2">✓</span>
-                <span>
-                  <strong>Tailwind CSS v4</strong> - Utility-first styling
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-green-500 mr-2">✓</span>
-                <span>
-                  <strong>TypeScript</strong> - Type safety and better DX
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-green-500 mr-2">✓</span>
-                <span>
-                  <strong>shadcn/ui Components</strong> - Beautiful, accessible UI components
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-green-500 mr-2">✓</span>
-                <span>
-                  <strong>Example Pages & Components</strong> - Learn by example
-                </span>
-              </li>
-            </ul>
-          </div>
+      <section className="about-hero">
+        <span className="eyebrow">A note from the tea table</span>
+        <h1 className="about-title">A little more about <em>tea party.</em></h1>
+        <p className="about-intro">
+          A small, cosy corner of the internet for people who like to know what’s in their cup.
+          Explore the plants, places, flavours, and tiny rituals behind a good brew.
+        </p>
+        <div className="about-stamp" aria-hidden="true">steep<br />slowly<br />♡</div>
+      </section>
 
-          <div className="bg-white rounded-lg shadow-md p-8 mb-8">
-            <h2 className="text-2xl font-bold mb-4">How to Use This</h2>
-            <ol className="space-y-4 text-gray-700 list-decimal list-inside">
-              <li>
-                <strong>Explore the code</strong> - Check out the files in{" "}
-                <code className="bg-gray-100 px-2 py-1 rounded">app/</code> and{" "}
-                <code className="bg-gray-100 px-2 py-1 rounded">components/</code>
-              </li>
-              <li>
-                <strong>Modify the home page</strong> - Edit{" "}
-                <code className="bg-gray-100 px-2 py-1 rounded">app/page.tsx</code> to make it your own
-              </li>
-              <li>
-                <strong>Add new pages</strong> - Create folders in{" "}
-                <code className="bg-gray-100 px-2 py-1 rounded">app/</code> for new routes
-              </li>
-              <li>
-                <strong>Build components</strong> - Create reusable components in{" "}
-                <code className="bg-gray-100 px-2 py-1 rounded">components/</code>
-              </li>
-              <li>
-                <strong>Style with Tailwind</strong> - Use utility classes for quick styling
-              </li>
-            </ol>
-          </div>
+      <section className="about-notes" aria-label="What you can discover">
+        {notes.map((note, index) => (
+          <article className="about-note" key={note.title}>
+            <span className="about-note-number">0{index + 1}</span>
+            <h2>{note.title}</h2>
+            <p>{note.body}</p>
+          </article>
+        ))}
+      </section>
 
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-8">
-            <h2 className="text-2xl font-bold mb-4 text-blue-900">Need Help?</h2>
-            <p className="text-blue-800 mb-4">
-              Check out the comprehensive README.md file in the root directory for detailed instructions, examples, and
-              troubleshooting tips.
-            </p>
-            <div className="flex gap-4 flex-wrap">
-              <Button variant="outline" asChild>
-                <a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer">
-                  Next.js Docs
-                </a>
-              </Button>
-              <Button variant="outline" asChild>
-                <a href="https://tailwindcss.com/docs" target="_blank" rel="noopener noreferrer">
-                  Tailwind Docs
-                </a>
-              </Button>
-            </div>
-          </div>
+      <section className="about-bottom">
+        <div>
+          <p className="section-kicker">Your next cup is waiting</p>
+          <h2 className="section-title">Ready to put the kettle on?</h2>
         </div>
-      </div>
-    </div>
+        <Link href="/" className="pixel-btn pixel-btn-primary">Explore the tea cabinet ↗</Link>
+      </section>
+
+      <footer className="site-footer">
+        <strong>tea party ♡</strong>
+        <span>A slower way to get to know your tea.</span>
+        <span>Made for curious sippers.</span>
+      </footer>
+    </main>
   )
 }

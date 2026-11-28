@@ -36,7 +36,7 @@ export function TeaMenu({ teas }: { teas: Tea[] }) {
       {shown.length === 0 ? (
         <p className="pixel-box mx-auto max-w-md p-6 text-center">No favorites yet. Open a tea and tap Save.</p>
       ) : (
-        <ul className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
           {shown.map((t) => (
             <li key={t.id} className="relative">
               <Link
@@ -45,10 +45,11 @@ export function TeaMenu({ teas }: { teas: Tea[] }) {
                 onMouseLeave={() => setHover(null)}
                 onFocus={() => setHover(t.id)}
                 onBlur={() => setHover(null)}
-                className="cup pixel-box flex flex-col items-center gap-2 p-4"
+                className="cup flex flex-col items-center"
               >
-                <PixelCup liquid={t.colors.liquid} accent={t.colors.accent} className="w-full" />
-                <span className="font-pixel text-[10px] leading-4">{t.name}</span>
+                <PixelCup liquid={t.colors.liquid} accent={t.colors.accent} className="w-4/5" />
+                <span className="plank" />
+                <span className="label-plate font-pixel text-[10px] leading-4">{t.name}</span>
               </Link>
               <button
                 onClick={() => toggle(t.id)}
